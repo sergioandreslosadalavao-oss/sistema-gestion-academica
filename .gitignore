@@ -1,0 +1,17 @@
+# Archivos temporales de Python
+__pycache__/
+*.py[cod]
+
+# Entornos virtuales y variables de entorno
+.venv/
+venv/
+.env
+
+# Documentos internos del equipo: no forman parte de la entrega
+gestion-interna/
+interno/
+github/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
