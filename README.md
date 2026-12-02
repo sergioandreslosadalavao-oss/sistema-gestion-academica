@@ -6,8 +6,8 @@ El proyecto aplica los cuatro pilares de la Programación Orientada a Objetos y 
 
 ## Integrantes
 
-- Rocha
-- Sergio
+- Beimar Alejandro Rocha Suarez
+- Sergio Andres Losada Lavao
 
 ## Requisitos
 
