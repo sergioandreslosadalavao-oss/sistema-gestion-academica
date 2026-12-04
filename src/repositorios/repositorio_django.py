@@ -6,6 +6,8 @@ dominio y filas ORM. Por eso manager, gestores y reglas de negocio no cambian.
 
 import datetime
 
+from django.db import transaction
+
 from ..interfaces.i_repositorio import IRepositorio
 from ..modelos.aprendiz import Aprendiz
 from ..modelos.calificacion import Calificacion
@@ -77,7 +79,9 @@ def _dominio_inscripcion(fila):
 
 
 def _dominio_calificacion(fila):
-    notas = [nota.valor for nota in fila.nota_set.order_by("numero")]
+    notas = [
+        nota.valor for nota in sorted(fila.nota_set.all(), key=lambda item: item.numero)
+    ]
     return Calificacion(
         _dominio_inscripcion(fila.id_inscripcion), notas, id=fila.pk
     )
@@ -134,9 +138,12 @@ class RepositorioDjango(IRepositorio):
         self.__entidad = entidad
 
     def __consulta(self):
-        return self._modelos()[self.__entidad].objects.select_related(
+        consulta = self._modelos()[self.__entidad].objects.select_related(
             *self.RELACIONES[self.__entidad]
         )
+        if self.__entidad == "calificacion":
+            consulta = consulta.prefetch_related("nota_set")
+        return consulta
 
     def __hidratar(self, fila):
         return self.HIDRATADORES[self.__entidad](fila)
@@ -299,10 +306,11 @@ class RepositorioDjango(IRepositorio):
                 id_inscripcion_id=id_inscripcion
             )
             registro = orm.Calificacion.objects.get(pk=id)
-        orm.Nota.objects.filter(id_calificacion_id=registro.pk).delete()
-        orm.Nota.objects.bulk_create(
-            [
-                orm.Nota(id_calificacion_id=registro.pk, numero=numero, valor=valor)
-                for numero, valor in enumerate(calificacion.get_notas(), start=1)
-            ]
-        )
+        with transaction.atomic():
+            orm.Nota.objects.filter(id_calificacion_id=registro.pk).delete()
+            orm.Nota.objects.bulk_create(
+                [
+                    orm.Nota(id_calificacion_id=registro.pk, numero=numero, valor=valor)
+                    for numero, valor in enumerate(calificacion.get_notas(), start=1)
+                ]
+            )

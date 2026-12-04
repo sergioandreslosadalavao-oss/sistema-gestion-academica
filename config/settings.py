@@ -1,12 +1,15 @@
 """Configuración de Django para la API de gestión académica."""
 
+import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = "django-insecure-desarrollo-local-academica"
-DEBUG = True
-ALLOWED_HOSTS = ["*"]
+SECRET_KEY = os.environ.get(
+    "ACADEMICA_SECRET_KEY", "django-insecure-desarrollo-local-academica"
+)
+DEBUG = os.environ.get("ACADEMICA_DEBUG", "1") == "1"
+ALLOWED_HOSTS = os.environ.get("ACADEMICA_ALLOWED_HOSTS", "*").split(",")
 
 INSTALLED_APPS = [
     "django.contrib.auth",

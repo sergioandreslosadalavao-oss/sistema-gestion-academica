@@ -29,8 +29,8 @@ S11. "quiero que tengas en cuenta que para resolver este proyecto, recurrimos a 
 ## Tasks
 
 - T1 — S2-S3, S8-S10 — inline — completada — commit: 047cdaa (MER, modelo relacional, diccionario, normalización y `database/schema.sql`)
-- T2 — S4, S8, S11 — inline — completada — commit: pendiente de registrar (modelos Django con migraciones, `RepositorioDjango`, integración en modelos/servicios, persistencia permanente)
-- T3 — S5, S11 — inline — pendiente — commit: — (API REST con Django REST Framework, serialización JSON y códigos HTTP)
+- T2 — S4, S8, S11 — inline — completada — commit: d4fd816 (modelos Django con migraciones, `RepositorioDjango`, integración en modelos/servicios, persistencia permanente)
+- T3 — S5, S11 — inline — completada — commit: pendiente de registrar (API REST con Django REST Framework, serialización JSON y códigos HTTP)
 - T4 — S6-S7 — inline — pendiente — commit: — (pruebas con Django TestCase/APIClient, README y evidencias)
 
 ## Log
@@ -48,3 +48,9 @@ L5: "quiero que tengas en cuenta que para resolver este proyecto, recurrimos a m
 L6: Django y DRF no estaban instalados; se creó `.venv` (ya ignorado por `.gitignore`) y se instalaron django 6.1.4 y djangorestframework 3.18.3. El primer `pip install` falló por red y se completó con `--resume-retries`.
 
 L7: T2 completada. `manage.py makemigrations academia` generó `0001_initial` y se agregó `0002_sembrar_modalidades`; los nombres de tabla/columna se fijaron con `db_table`/`db_column` para coincidir con el MER. Se conservó la capa de dominio: `RepositorioDjango` implementa `IRepositorio` e hidrata objetos POO. Se corrigió el `identity check` de `GestorCalificaciones` por comparación de documento+código y se hizo persistir la asignación de profesor y la modificación de nota. Verificación: `manage.py test academia.tests.test_repositorio` → 7/7 OK. Nota de prueba: SQLite difiere FK en transacciones de `TestCase`, se fuerza con `connection.check_constraints()`.
+
+L8: RDD sobre el commit d4fd816: assess `high` por `process_boundary` en `manage.py`; consentimiento otorgado por el usuario ("Revisar este cambio" → `granted`); 3 lentes ejecutadas y revisión aprobada con 9 hallazgos no bloqueantes; receipt quemado con `review.acknowledged/v1`.
+
+L9: Los hallazgos no bloqueantes se tratan como trabajo posterior separado: `transaction.atomic()` en la reescritura de notas, `prefetch_related('nota_set')`, reversión segura de `0002`, `SECRET_KEY`/`DEBUG`/`ALLOWED_HOSTS` desde entorno y validación de rangos en serializers. Autenticación/autorización de DRF queda documentada como limitación: no fue solicitada y el API es local de desarrollo.
+
+L10: T3 completada. API DRF sin ModelViewSet: `APIView` + serializers de entrada + funciones de salida JSON; 19 rutas bajo `/api/`; mapeo de errores 400/404/409 y 201/204. Verificación: `manage.py test academia` → 13/13 OK. Se agregaron métodos de actualización y eliminación a `GestionAcademica` para exponerlos sin saltarse la capa de dominio.

@@ -21,8 +21,9 @@ def sembrar(apps, schema_editor):
 
 
 def revertir(apps, schema_editor):
-    Modalidad = apps.get_model("academia", "Modalidad")
-    Modalidad.objects.filter(nombre__in=[nombre for nombre, _ in MODALIDADES]).delete()
+    # Los cursos protegen su modalidad (PROTECT): conservar el catálogo hace
+    # que la reversión sea segura incluso cuando ya existen cursos.
+    return None
 
 
 class Migration(migrations.Migration):

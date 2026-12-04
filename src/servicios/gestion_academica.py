@@ -125,6 +125,48 @@ class GestionAcademica:
             self.__gestor_calificaciones.listar()
         )
 
+    def actualizar_profesor(self, documento, cambios):
+        profesores = self.__gestor_profesores.buscar_por_documento(documento)
+        if not profesores:
+            raise ValueError("No existe un profesor con ese documento.")
+        profesor = profesores[0]
+        for campo, valor in cambios.items():
+            getattr(profesor, f"set_{campo}")(valor)
+        self.__repositorios["profesor"].guardar(profesor)
+        return profesor
+
+    def actualizar_aprendiz(self, documento, cambios):
+        aprendices = self.__gestor_aprendices.buscar_por_documento(documento)
+        if not aprendices:
+            raise ValueError("No existe un aprendiz con ese documento.")
+        aprendiz = aprendices[0]
+        for campo in ("nombre", "edad"):
+            if campo in cambios:
+                getattr(aprendiz, f"set_{campo}")(cambios[campo])
+        contacto = aprendiz.get_contacto()
+        for campo in ("telefono", "email", "direccion"):
+            if campo in cambios:
+                contacto[campo] = cambios[campo]
+        aprendiz.set_contacto(contacto)
+        self.__repositorios["aprendiz"].guardar(aprendiz)
+        return aprendiz
+
+    def actualizar_curso(self, codigo, cambios):
+        cursos = self.__gestor_cursos.buscar_por_codigo(codigo)
+        if not cursos:
+            raise ValueError("No existe un curso con ese código.")
+        curso = cursos[0]
+        for campo in ("nombre", "descripcion", "duracion_horas"):
+            if campo in cambios:
+                getattr(curso, f"set_{campo}")(cambios[campo])
+        if "modalidad" in cambios:
+            curso.set_modalidad(self.__gestor_cursos.obtener_modalidad(cambios["modalidad"]))
+        self.__repositorios["curso"].guardar(curso)
+        return curso
+
+    def obtener_calificacion(self, documento, codigo_curso):
+        return self.__obtener_calificacion(documento, codigo_curso)
+
     @property
     def repositorios(self):
         return self.__repositorios
