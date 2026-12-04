@@ -4,8 +4,8 @@ Aplicación Python para administrar profesores, aprendices, cursos, inscripcione
 
 ## Integrantes
 
-- Rocha
-- Sergio
+- Beimar Alejandro Rocha Suarez
+- Sergio Andres Losada Lavao
 
 ## Requisitos
 
