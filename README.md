@@ -162,9 +162,17 @@ Prueba rápida desde Python:
 .venv/bin/python -B -c "
 from src.fabrica import construir_sistema
 g = construir_sistema()
-print(g.consultar_rendimiento('2001', 'C01'))
+g.registrar_profesor('Ana Pérez', '3001', 35, 'Ingeniera', 'P03', 'Python')
+g.registrar_aprendiz('Juan Gómez', '3002', 20, '3001234567', 'juan@correo.com', 'Calle 1')
+g.registrar_curso('C03', 'Python Básico', 'Curso introductorio', 40, 'titulada')
+g.asignar_profesor_a_curso('C03', 'P03')
+g.inscribir_aprendiz('3002', 'C03')
+g.registrar_calificaciones('3002', 'C03', [4.0, 3.5, 5.0])
+print(g.consultar_rendimiento('3002', 'C03'))
 "
 ```
+
+Salida esperada: `Promedio: 4.17 | APROBADO`.
 
 ## Programación orientada a objetos y SOLID
 
