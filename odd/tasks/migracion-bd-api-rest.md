@@ -31,7 +31,7 @@ S11. "quiero que tengas en cuenta que para resolver este proyecto, recurrimos a 
 - T1 — S2-S3, S8-S10 — inline — completada — commit: 047cdaa (MER, modelo relacional, diccionario, normalización y `database/schema.sql`)
 - T2 — S4, S8, S11 — inline — completada — commit: d4fd816 (modelos Django con migraciones, `RepositorioDjango`, integración en modelos/servicios, persistencia permanente)
 - T3 — S5, S11 — inline — completada — commit: 31aa2bd (API REST con Django REST Framework, serialización JSON y códigos HTTP)
-- T4 — S6-S7 — inline — completada — commit: pendiente de registrar (pruebas con Django TestCase/APIClient, README y evidencias)
+- T4 — S6-S7 — inline — completada — commit: 4832789 (pruebas con Django TestCase/APIClient, README y evidencias)
 
 ## Log
 
@@ -60,3 +60,5 @@ L11: T4 completada. README reescrito con arquitectura, instalación, ejecución,
 L12: Revisión de 2ae3588: assess `high` por `shell_process`/`shell_source` en `ejecutar.sh`; consentimiento `granted`; risk sin hallazgos, readability con 2 WARNING y reliability rechazado en admisión por contradicción entre `inspection.status` y su evidencia. Los relances posteriores devolvieron `lens_already_in_progress`, quedando la línea sin receipt. Fix-forward: se revierte el cambio de `ejecutar.sh` (único disparador de riesgo), se corrigen las 2 advertencias de documentación y se somete un nuevo candidato; la línea inconclusa queda registrada, sin PASS inventado.
 
 Risk: item 5 (Django entry point y dependencias; revisión nativa aprobada para d4fd816 y assess `medium` para 31aa2bd).
+
+L13: Cierre. Commits de la feature: 047cdaa, d4fd816, 31aa2bd, 2ae3588 (supersedido por fix-forward) y 4832789. Assess final sobre 31aa2bd: `passive`, sin revisión. Verificación final repetida: `manage.py test academia` 13/13 OK y `manage.py check` sin issues. Sin remoto configurado: push/PR quedan para el usuario.
