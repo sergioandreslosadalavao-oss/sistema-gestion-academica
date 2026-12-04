@@ -20,16 +20,18 @@ S7. "Consolidar el repositorio, documentar la arquitectura, instrucciones de ins
 
 S8. "Se deberá conservar la relación muchos a muchos entre aprendices y cursos mediante la entidad Inscripcion."
 
-S9. Condiciones: "Lenguaje de programación: Python. Paradigma: programación orientada a objetos. Aplicar los cuatro pilares de POO. Aplicar los cinco principios SOLID. Utilizar una base de datos relacional. Selección libre del gestor de base de datos. Implementar persistencia permanente. Construir la API REST sin utilizar frameworks que resuelvan automáticamente su implementación, salvo que posteriormente se autorice. Utilizar Git y GitHub para el control de versiones."
+S9. Condiciones: "Lenguaje de programación: Python. Paradigma: programación orientada a objetos. Aplicar los cuatro pilares de POO. Aplicar los cinco principios SOLID. Utilizar una base de datos relacional. Selección libre del gestor de base de datos. Implementar persistencia permanente. Construir la API REST sin utilizar frameworks que resuelvan automáticamente su implementación, salvo que posteriormente se autorice. Utilizar Git y GitHub para el control de versiones." La cláusula de frameworks queda autorizada por S11.
 
 S10. Decisión de diseño: SQLite, justificada por cero servidor y disponibilidad en la stdlib; se documenta el tradeoff de concurrencia frente a PostgreSQL.
 
+S11. "quiero que tengas en cuenta que para resolver este proyecto, recurrimos a manejar el framework de django," — autorización posterior para usar frameworks. Se adopta Django 6.1.4 + Django REST Framework 3.18.3 para la API; Django ORM actúa como adaptador de persistencia sin reemplazar la capa de dominio POO/SOLID.
+
 ## Tasks
 
-- T1 — S2-S3, S8-S10 — inline — completada — commit: pendiente de registrar (MER, modelo relacional, diccionario, normalización y `database/schema.sql`)
-- T2 — S4, S8 — inline — pendiente — commit: — (repositorio SQL, integración en modelos/servicios, persistencia permanente)
-- T3 — S5 — inline — pendiente — commit: — (API REST con `http.server`, serialización JSON y códigos HTTP)
-- T4 — S6-S7 — inline — pendiente — commit: — (pruebas, README y evidencias)
+- T1 — S2-S3, S8-S10 — inline — completada — commit: 047cdaa (MER, modelo relacional, diccionario, normalización y `database/schema.sql`)
+- T2 — S4, S8, S11 — inline — completada — commit: pendiente de registrar (modelos Django con migraciones, `RepositorioDjango`, integración en modelos/servicios, persistencia permanente)
+- T3 — S5, S11 — inline — pendiente — commit: — (API REST con Django REST Framework, serialización JSON y códigos HTTP)
+- T4 — S6-S7 — inline — pendiente — commit: — (pruebas con Django TestCase/APIClient, README y evidencias)
 
 ## Log
 
@@ -39,4 +41,10 @@ L2: Decisión preliminar del orchestrator: SQLite por migrate progresiva sin inf
 
 L3: Hallazgo previo a la implementación: `GestorCalificaciones.buscar_por_inscripcion` compara con `is`; con hidratación desde SQL ese identity check falla. Debe compararse por identificador (con fallback a documento+código para objetos en memoria).
 
-L4: T1 completada. Verificación: `executescript(schema.sql)` crea 9 tablas (8 de negocio + `sqlite_sequence`), siembra 2 modalidades y rechaza `edad=200` con `CHECK constraint failed`. Se documentó la justificación de SQLite y el tradeoff de concurrencia.
+L4: T1 completada. Verificación: `executescript(schema.sql)` crea 9 tablas (8 de negocio + `sqlite_sequence`), siembra 2 modalidades y rechaza `edad=200` con `CHECK constraint failed`. Se documentó la justificación de SQLite y el tradeoff de concurrencia. Assess RDD: `medium`, `review_due=false` (`under_budget`).
+
+L5: "quiero que tengas en cuenta que para resolver este proyecto, recurrimos a manejar el framework de django," — reorder: se descarta el `http.server` y el repositorio `sqlite3` crudo planificados. `database/schema.sql` se conserva como diseño físico de referencia; las tablas reales se crean con migraciones de Django y los nombres de tabla se fijan con `db_table` para que coincidan con el MER. Se descarta también el test `tests/test_repositorio_sql.py` (escritura propia no confirmada) y se reemplaza por pruebas Django.
+
+L6: Django y DRF no estaban instalados; se creó `.venv` (ya ignorado por `.gitignore`) y se instalaron django 6.1.4 y djangorestframework 3.18.3. El primer `pip install` falló por red y se completó con `--resume-retries`.
+
+L7: T2 completada. `manage.py makemigrations academia` generó `0001_initial` y se agregó `0002_sembrar_modalidades`; los nombres de tabla/columna se fijaron con `db_table`/`db_column` para coincidir con el MER. Se conservó la capa de dominio: `RepositorioDjango` implementa `IRepositorio` e hidrata objetos POO. Se corrigió el `identity check` de `GestorCalificaciones` por comparación de documento+código y se hizo persistir la asignación de profesor y la modificación de nota. Verificación: `manage.py test academia.tests.test_repositorio` → 7/7 OK. Nota de prueba: SQLite difiere FK en transacciones de `TestCase`, se fuerza con `connection.check_constraints()`.

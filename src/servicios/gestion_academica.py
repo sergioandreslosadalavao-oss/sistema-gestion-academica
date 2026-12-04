@@ -12,8 +12,12 @@ class GestionAcademica:
         gestor_cursos,
         gestor_inscripciones,
         gestor_calificaciones,
-        generador_informes
+        generador_informes,
+        repositorios=None,
+        fabrica=None
     ):
+        self.__repositorios = repositorios or {}
+        self.__fabrica = fabrica
         self.__gestor_profesores = gestor_profesores
         self.__gestor_aprendices = gestor_aprendices
         self.__gestor_cursos = gestor_cursos
@@ -120,6 +124,52 @@ class GestionAcademica:
         return self.__generador_informes.informe_general(
             self.__gestor_calificaciones.listar()
         )
+
+    @property
+    def repositorios(self):
+        return self.__repositorios
+
+    def cerrar(self):
+        if self.__fabrica is not None:
+            self.__fabrica.cerrar()
+
+    def listar_inscripciones(self):
+        return self.__gestor_inscripciones.listar()
+
+    def obtener_inscripcion(self, documento, codigo_curso):
+        return self.__obtener_inscripcion(documento, codigo_curso)
+
+    def cambiar_estado_inscripcion(self, documento, codigo_curso, estado):
+        inscripcion = self.__obtener_inscripcion(documento, codigo_curso)
+        inscripcion.set_estado(estado)
+        self.__repositorios["inscripcion"].guardar(inscripcion)
+        return inscripcion
+
+    def eliminar_inscripcion(self, documento, codigo_curso):
+        inscripcion = self.__obtener_inscripcion(documento, codigo_curso)
+        self.__repositorios["inscripcion"].eliminar(inscripcion)
+
+    def eliminar_calificacion(self, documento, codigo_curso):
+        calificacion = self.__obtener_calificacion(documento, codigo_curso)
+        self.__gestor_calificaciones.eliminar(calificacion)
+
+    def eliminar_profesor(self, codigo):
+        profesores = self.__gestor_profesores.buscar_por_codigo(codigo)
+        if not profesores:
+            raise ValueError("No existe un profesor con ese código.")
+        self.__repositorios["profesor"].eliminar(profesores[0])
+
+    def eliminar_aprendiz(self, documento):
+        aprendices = self.__gestor_aprendices.buscar_por_documento(documento)
+        if not aprendices:
+            raise ValueError("No existe un aprendiz con ese documento.")
+        self.__repositorios["aprendiz"].eliminar(aprendices[0])
+
+    def eliminar_curso(self, codigo):
+        cursos = self.__gestor_cursos.buscar_por_codigo(codigo)
+        if not cursos:
+            raise ValueError("No existe un curso con ese código.")
+        self.__repositorios["curso"].eliminar(cursos[0])
 
     def __obtener_aprendiz(self, documento):
         aprendices = self.__gestor_aprendices.buscar_por_documento(documento)
