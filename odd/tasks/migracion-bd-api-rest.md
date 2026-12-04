@@ -30,8 +30,8 @@ S11. "quiero que tengas en cuenta que para resolver este proyecto, recurrimos a 
 
 - T1 — S2-S3, S8-S10 — inline — completada — commit: 047cdaa (MER, modelo relacional, diccionario, normalización y `database/schema.sql`)
 - T2 — S4, S8, S11 — inline — completada — commit: d4fd816 (modelos Django con migraciones, `RepositorioDjango`, integración en modelos/servicios, persistencia permanente)
-- T3 — S5, S11 — inline — completada — commit: pendiente de registrar (API REST con Django REST Framework, serialización JSON y códigos HTTP)
-- T4 — S6-S7 — inline — pendiente — commit: — (pruebas con Django TestCase/APIClient, README y evidencias)
+- T3 — S5, S11 — inline — completada — commit: 31aa2bd (API REST con Django REST Framework, serialización JSON y códigos HTTP)
+- T4 — S6-S7 — inline — completada — commit: pendiente de registrar (pruebas con Django TestCase/APIClient, README y evidencias)
 
 ## Log
 
@@ -53,4 +53,8 @@ L8: RDD sobre el commit d4fd816: assess `high` por `process_boundary` en `manage
 
 L9: Los hallazgos no bloqueantes se tratan como trabajo posterior separado: `transaction.atomic()` en la reescritura de notas, `prefetch_related('nota_set')`, reversión segura de `0002`, `SECRET_KEY`/`DEBUG`/`ALLOWED_HOSTS` desde entorno y validación de rangos en serializers. Autenticación/autorización de DRF queda documentada como limitación: no fue solicitada y el API es local de desarrollo.
 
-L10: T3 completada. API DRF sin ModelViewSet: `APIView` + serializers de entrada + funciones de salida JSON; 19 rutas bajo `/api/`; mapeo de errores 400/404/409 y 201/204. Verificación: `manage.py test academia` → 13/13 OK. Se agregaron métodos de actualización y eliminación a `GestionAcademica` para exponerlos sin saltarse la capa de dominio.
+L10: T3 completada. API DRF sin ModelViewSet: `APIView` + serializers de entrada + funciones de salida JSON; 19 rutas bajo `/api/`; mapeo de errores 400/404/409 y 201/204. Verificación: `manage.py test academia` → 13/13 OK. Se agregaron métodos de actualización y eliminación a `GestionAcademica` para exponerlos sin saltarse la capa de dominio. Assess RDD sobre d4fd816: `medium`, `review_due=false` (`under_budget`).
+
+L11: T4 completada. README reescrito con arquitectura, instalación, ejecución, endpoints, reglas, pruebas, evidencias y limitaciones; `ejecutar.sh` usa `.venv/bin/python` cuando existe; se corrigió la sección de pruebas de `documentacion/modelo_relacional.md` que apuntaba al módulo descartado. Evidencia HTTP real con `wsgiref`: health 200, curso 200, rendimiento 200 con promedio 4.17, duplicado 409. Verificación final: `manage.py check` sin issues, `makemigrations --check` sin cambios, `manage.py test academia` 13/13 OK, consola inicia.
+
+Risk: item 5 (Django entry point, dependencias y launcher de consola; revisión nativa aprobada para d4fd816 y assess `medium` para 31aa2bd).

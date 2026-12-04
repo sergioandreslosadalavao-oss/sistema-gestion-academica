@@ -145,7 +145,7 @@ No hay dependencias transitivas entre atributos no clave:
 
 ## 4. Pruebas de inserción, consulta, actualización y eliminación
 
-Las pruebas automatizadas en `tests/test_repositorio_sql.py` cubren:
+Las pruebas automatizadas en `academia/tests/test_repositorio.py` (Django `TestCase`) y `academia/tests/test_api.py` (DRF `APIClient`) cubren:
 
 - **Inserción:** alta de persona, profesor, aprendiz, modalidad (sembrada), curso, inscripción, calificación y tres notas.
 - **Consulta:** `buscar` por documento/código, `listar`, consultas con `JOIN` para reconstruir el grafo de objetos.
