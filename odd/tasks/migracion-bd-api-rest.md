@@ -61,4 +61,6 @@ L12: Revisión de 2ae3588: assess `high` por `shell_process`/`shell_source` en `
 
 Risk: item 5 (Django entry point y dependencias; revisión nativa aprobada para d4fd816 y assess `medium` para 31aa2bd).
 
-L13: Cierre. Commits de la feature: 047cdaa, d4fd816, 31aa2bd, 2ae3588 (supersedido por fix-forward) y 4832789. Assess final sobre 31aa2bd: `passive`, sin revisión. Verificación final repetida: `manage.py test academia` 13/13 OK y `manage.py check` sin issues. Sin remoto configurado: push/PR quedan para el usuario.
+L13: Cierre. Commits de la feature: 047cdaa, d4fd816, 31aa2bd, 2ae3588 (supersedido por fix-forward) y 4832789. Assess final sobre 31aa2bd: `passive`, sin revisión. Verificación final repetida: `manage.py test academia` 13/13 OK y `manage.py check` sin issues.
+
+L14: El usuario pidió gestionar la subida a GitHub y adaptar el workflow de pareja de `semana-2/GI`. Se analizó `gestion-interna/MANUAL_SUBIDA.md` (repo `sistema-gestion-academica`, ZIP `proyecto-fuente.zip`, rama compartida, PR fusionado por el otro, identidades Sergio/Rocha). Se creó `documentacion/GUIA_SUBIDA_PAREJA.md` con turnos para los dos, se generó `entrega-pareja/proyecto-migrado.zip` (57 archivos, sin `.git`/`.venv`/DB) y se verificó extrayéndolo en `/tmp/opencode/zipcheck`: `check` limpio y 13/13 tests. Se configuró `origin` localmente; no se contactó GitHub. Push/PR y tag siguen pendientes de autorización de credenciales.
