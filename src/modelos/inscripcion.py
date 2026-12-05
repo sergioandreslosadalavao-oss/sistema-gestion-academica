@@ -7,11 +7,20 @@ from .curso import Curso
 class Inscripcion:
     ESTADOS_VALIDOS = ("activo", "retirado", "completado")
 
-    def __init__(self, aprendiz, curso, fecha=None):
+    def __init__(self, aprendiz, curso, fecha=None, id=None):
+        self.set_id(id)
         self.set_aprendiz(aprendiz)
         self.set_curso(curso)
         self.__fecha = fecha if fecha is not None else datetime.date.today()
         self.set_estado("activo")
+
+    def get_id(self):
+        return self.__id
+
+    def set_id(self, id):
+        if id is not None and (not isinstance(id, int) or isinstance(id, bool) or id <= 0):
+            raise ValueError("El identificador debe ser un entero positivo o None.")
+        self.__id = id
 
     def get_aprendiz(self):
         return self.__aprendiz
