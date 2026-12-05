@@ -3,8 +3,7 @@ from .profesor import Profesor
 
 
 class Curso:
-    def __init__(self, codigo, nombre, descripcion, duracion_horas, modalidad, id=None):
-        self.set_id(id)
+    def __init__(self, codigo, nombre, descripcion, duracion_horas, modalidad):
         self.set_codigo(codigo)
         self.set_nombre(nombre)
         self.set_descripcion(descripcion)
@@ -16,14 +15,6 @@ class Curso:
         if not isinstance(valor, str) or not valor.strip():
             raise ValueError(f"{campo} no puede estar vacío.")
         return valor.strip()
-
-    def get_id(self):
-        return self.__id
-
-    def set_id(self, id):
-        if id is not None and (not isinstance(id, int) or isinstance(id, bool) or id <= 0):
-            raise ValueError("El identificador debe ser un entero positivo o None.")
-        self.__id = id
 
     def get_codigo(self):
         return self.__codigo
