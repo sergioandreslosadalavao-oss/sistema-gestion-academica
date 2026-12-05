@@ -1,0 +1,340 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 905" width="1220" height="905">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#cbd5e1" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <style>
+    text { font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif; }
+    .mono { font-family: 'Cascadia Code', Consolas, ui-monospace, Menlo, monospace; }
+  </style>
+
+  <!-- Fondo -->
+  <rect x="0" y="0" width="1220" height="905" fill="#f8fafc"/>
+  <rect x="0" y="68" width="1220" height="771" fill="url(#dots)"/>
+
+  <!-- Encabezado -->
+  <rect x="0" y="0" width="1220" height="68" fill="#ffffff"/>
+  <line x1="0" y1="68" x2="1220" y2="68" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="45" y="31" font-size="20" font-weight="700" fill="#0f172a">Modelo Entidad-Relación (MER) — Sistema de Gestión Académica</text>
+  <text x="45" y="52" font-size="12.5" fill="#475569">Base de datos SQLite 3 / Django ORM · 8 entidades · 8 relaciones · Normalización 3FN · Notación Crow's Foot</text>
+
+  <!-- Dominio badges en encabezado -->
+  <rect x="775" y="21" width="132" height="26" rx="13" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1"/>
+  <circle cx="790" cy="34" r="4.5" fill="#4f46e5"/>
+  <text x="801" y="38" font-size="12" font-weight="600" fill="#3730a3">Personas (3)</text>
+  <rect x="917" y="21" width="118" height="26" rx="13" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1"/>
+  <circle cx="932" cy="34" r="4.5" fill="#0d9488"/>
+  <text x="943" y="38" font-size="12" font-weight="600" fill="#115e59">Cursos (2)</text>
+  <rect x="1045" y="21" width="130" height="26" rx="13" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+  <circle cx="1060" cy="34" r="4.5" fill="#d97706"/>
+  <text x="1071" y="38" font-size="12" font-weight="600" fill="#92400e">Evaluación (3)</text>
+
+  <!-- Relaciones -->
+  <g id="relations">
+    <path d="M 472.0 177.0 L 320.0 177.0" fill="none" stroke="#475569" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="466.0" y1="170.0" x2="466.0" y2="184.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <line x1="460.0" y1="170.0" x2="460.0" y2="184.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <line x1="326.0" y1="184.0" x2="326.0" y2="170.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="335.0" cy="177.0" r="4.5" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+    <rect x="345.4" y="160.0" width="101.2" height="34" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="396.0" y="175.0" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">especializa</text>
+    <text x="396.0" y="189.0" text-anchor="middle" font-size="11" class="mono" fill="#64748b">1 : 0..1</text>
+    <path d="M 747.0 177.0 L 900.0 177.0" fill="none" stroke="#475569" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="753.0" y1="184.0" x2="753.0" y2="170.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <line x1="759.0" y1="184.0" x2="759.0" y2="170.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <line x1="894.0" y1="170.0" x2="894.0" y2="184.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="885.0" cy="177.0" r="4.5" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+    <rect x="772.9" y="160.0" width="101.2" height="34" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="823.5" y="175.0" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">especializa</text>
+    <text x="823.5" y="189.0" text-anchor="middle" font-size="11" class="mono" fill="#64748b">1 : 0..1</text>
+    <path d="M 182.5 254.0 L 182.5 342.0" fill="none" stroke="#475569" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="175.5" y1="260.0" x2="189.5" y2="260.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="182.5" cy="269.0" r="4.5" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+    <line x1="182.5" y1="328.0" x2="190.5" y2="341.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <line x1="182.5" y1="328.0" x2="174.5" y2="341.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="182.5" cy="321.0" r="4.5" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+    <rect x="121.1" y="281.0" width="122.8" height="34" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="182.5" y="296.0" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">responsable de</text>
+    <text x="182.5" y="310.0" text-anchor="middle" font-size="11" class="mono" fill="#64748b">0..1 : 0..N</text>
+    <path d="M 182.5 666.0 L 182.5 574.0" fill="none" stroke="#475569" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="189.5" y1="660.0" x2="175.5" y2="660.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <line x1="189.5" y1="654.0" x2="175.5" y2="654.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <line x1="182.5" y1="588.0" x2="174.5" y2="575.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <line x1="182.5" y1="588.0" x2="190.5" y2="575.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="182.5" cy="595.0" r="4.5" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+    <rect x="136.5" y="603.0" width="92.0" height="34" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="182.5" y="618.0" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">clasifica</text>
+    <text x="182.5" y="632.0" text-anchor="middle" font-size="11" class="mono" fill="#64748b">1 : 0..N</text>
+    <path d="M 320.0 452.0 L 472.0 452.0" fill="none" stroke="#475569" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="326.0" y1="459.0" x2="326.0" y2="445.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <line x1="332.0" y1="459.0" x2="332.0" y2="445.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <line x1="458.0" y1="452.0" x2="471.0" y2="444.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <line x1="458.0" y1="452.0" x2="471.0" y2="460.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="451.0" cy="452.0" r="4.5" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+    <rect x="350.0" y="435.0" width="92.0" height="34" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="396.0" y="450.0" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">recibe</text>
+    <text x="396.0" y="464.0" text-anchor="middle" font-size="11" class="mono" fill="#64748b">1 : 0..N</text>
+    <path d="M 1037.5 254.0 L 1037.5 310.0 L 609.5 310.0 L 609.5 362.0" fill="none" stroke="#475569" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="1030.5" y1="260.0" x2="1044.5" y2="260.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <line x1="1030.5" y1="266.0" x2="1044.5" y2="266.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <line x1="609.5" y1="348.0" x2="617.5" y2="361.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <line x1="609.5" y1="348.0" x2="601.5" y2="361.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="609.5" cy="341.0" r="4.5" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+    <rect x="772.9" y="293.0" width="101.2" height="34" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="823.5" y="308.0" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">se inscribe</text>
+    <text x="823.5" y="322.0" text-anchor="middle" font-size="11" class="mono" fill="#64748b">1 : 0..N</text>
+    <path d="M 747.0 452.0 L 900.0 452.0" fill="none" stroke="#475569" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="753.0" y1="459.0" x2="753.0" y2="445.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <line x1="759.0" y1="459.0" x2="759.0" y2="445.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <line x1="894.0" y1="445.0" x2="894.0" y2="459.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="885.0" cy="452.0" r="4.5" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+    <rect x="777.5" y="435.0" width="92.0" height="34" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="823.5" y="450.0" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">evalúa</text>
+    <text x="823.5" y="464.0" text-anchor="middle" font-size="11" class="mono" fill="#64748b">1 : 0..1</text>
+    <path d="M 1037.5 503.0 L 1037.5 610.0" fill="none" stroke="#475569" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="1030.5" y1="509.0" x2="1044.5" y2="509.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <line x1="1030.5" y1="515.0" x2="1044.5" y2="515.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <line x1="1037.5" y1="596.0" x2="1045.5" y2="609.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <line x1="1037.5" y1="596.0" x2="1029.5" y2="609.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <line x1="1044.5" y1="592.0" x2="1030.5" y2="592.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <rect x="991.5" y="539.0" width="92.0" height="34" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="1037.5" y="554.0" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">contiene</text>
+    <text x="1037.5" y="568.0" text-anchor="middle" font-size="11" class="mono" fill="#64748b">1 : 1..N</text>
+  </g>
+
+  <!-- Entidades -->
+  <g id="entities">
+    <g transform="translate(472, 88)">
+      <rect x="0" y="0" width="275" height="180" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" filter="url(#shadow)"/>
+      <path d="M 0 10 Q 0 0 10 0 L 265 0 Q 275 0 275 10 L 275 40 L 0 40 Z" fill="#eef2ff"/>
+      <path d="M 0 10 Q 0 0 10 0 L 265 0 Q 275 0 275 10 L 275 5 L 0 5 Z" fill="#4f46e5"/>
+      <line x1="0" y1="40" x2="275" y2="40" stroke="#cbd5e1" stroke-width="1.1"/>
+      <text x="12" y="26" font-size="13.5" font-weight="700" fill="#0f172a" letter-spacing="0.4">PERSONA</text>
+      <text x="263" y="25" text-anchor="end" font-size="11" font-weight="600" fill="#4f46e5">Supertipo</text>
+      <rect x="10" y="44.5" width="28" height="17" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.9"/>
+      <text x="24.0" y="56.5" text-anchor="middle" font-size="10.5" font-weight="700" class="mono" fill="#b45309">PK</text>
+      <text x="46" y="57" font-size="12" font-weight="600" fill="#0f172a">id_persona</text>
+      <text x="265" y="57" text-anchor="end" font-size="11" class="mono" fill="#64748b">INTEGER</text>
+      <line x1="10" y1="66" x2="265" y2="66" stroke="#e2e8f0" stroke-width="0.9"/>
+      <text x="12" y="83" font-size="12" font-weight="400" fill="#0f172a">tipo</text>
+      <text x="265" y="83" text-anchor="end" font-size="11" class="mono" fill="#64748b">TEXT(9)</text>
+      <line x1="10" y1="92" x2="265" y2="92" stroke="#e2e8f0" stroke-width="0.9"/>
+      <text x="12" y="109" font-size="12" font-weight="400" fill="#0f172a">nombre</text>
+      <text x="265" y="109" text-anchor="end" font-size="11" class="mono" fill="#64748b">TEXT(150)</text>
+      <line x1="10" y1="118" x2="265" y2="118" stroke="#e2e8f0" stroke-width="0.9"/>
+      <rect x="10" y="122.5" width="28" height="17" rx="4" fill="#d1fae5" stroke="#34d399" stroke-width="0.9"/>
+      <text x="24.0" y="134.5" text-anchor="middle" font-size="10.5" font-weight="700" class="mono" fill="#047857">UK</text>
+      <text x="46" y="135" font-size="12" font-weight="400" fill="#0f172a">documento</text>
+      <text x="265" y="135" text-anchor="end" font-size="11" class="mono" fill="#64748b">TEXT(30)</text>
+      <line x1="10" y1="144" x2="265" y2="144" stroke="#e2e8f0" stroke-width="0.9"/>
+      <text x="12" y="161" font-size="12" font-weight="400" fill="#0f172a">edad</text>
+      <text x="265" y="161" text-anchor="end" font-size="11" class="mono" fill="#64748b">INTEGER</text>
+    </g>
+    <g transform="translate(45, 100)">
+      <rect x="0" y="0" width="275" height="154" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" filter="url(#shadow)"/>
+      <path d="M 0 10 Q 0 0 10 0 L 265 0 Q 275 0 275 10 L 275 40 L 0 40 Z" fill="#eef2ff"/>
+      <path d="M 0 10 Q 0 0 10 0 L 265 0 Q 275 0 275 10 L 275 5 L 0 5 Z" fill="#4f46e5"/>
+      <line x1="0" y1="40" x2="275" y2="40" stroke="#cbd5e1" stroke-width="1.1"/>
+      <text x="12" y="26" font-size="13.5" font-weight="700" fill="#0f172a" letter-spacing="0.4">PROFESOR</text>
+      <text x="263" y="25" text-anchor="end" font-size="11" font-weight="600" fill="#4f46e5">Subtipo</text>
+      <rect x="10" y="44.5" width="46" height="17" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.9"/>
+      <text x="33.0" y="56.5" text-anchor="middle" font-size="10.5" font-weight="700" class="mono" fill="#b45309">PK,FK</text>
+      <text x="64" y="57" font-size="12" font-weight="600" fill="#0f172a">id_profesor</text>
+      <text x="265" y="57" text-anchor="end" font-size="11" class="mono" fill="#64748b">INTEGER</text>
+      <line x1="10" y1="66" x2="265" y2="66" stroke="#e2e8f0" stroke-width="0.9"/>
+      <rect x="10" y="70.5" width="28" height="17" rx="4" fill="#d1fae5" stroke="#34d399" stroke-width="0.9"/>
+      <text x="24.0" y="82.5" text-anchor="middle" font-size="10.5" font-weight="700" class="mono" fill="#047857">UK</text>
+      <text x="46" y="83" font-size="12" font-weight="400" fill="#0f172a">codigo</text>
+      <text x="265" y="83" text-anchor="end" font-size="11" class="mono" fill="#64748b">TEXT(20)</text>
+      <line x1="10" y1="92" x2="265" y2="92" stroke="#e2e8f0" stroke-width="0.9"/>
+      <text x="12" y="109" font-size="12" font-weight="400" fill="#0f172a">profesion</text>
+      <text x="265" y="109" text-anchor="end" font-size="11" class="mono" fill="#64748b">TEXT(100)</text>
+      <line x1="10" y1="118" x2="265" y2="118" stroke="#e2e8f0" stroke-width="0.9"/>
+      <text x="12" y="135" font-size="12" font-weight="400" fill="#0f172a">especialidad</text>
+      <text x="265" y="135" text-anchor="end" font-size="11" class="mono" fill="#64748b">TEXT(100)</text>
+    </g>
+    <g transform="translate(900, 100)">
+      <rect x="0" y="0" width="275" height="154" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" filter="url(#shadow)"/>
+      <path d="M 0 10 Q 0 0 10 0 L 265 0 Q 275 0 275 10 L 275 40 L 0 40 Z" fill="#eef2ff"/>
+      <path d="M 0 10 Q 0 0 10 0 L 265 0 Q 275 0 275 10 L 275 5 L 0 5 Z" fill="#4f46e5"/>
+      <line x1="0" y1="40" x2="275" y2="40" stroke="#cbd5e1" stroke-width="1.1"/>
+      <text x="12" y="26" font-size="13.5" font-weight="700" fill="#0f172a" letter-spacing="0.4">APRENDIZ</text>
+      <text x="263" y="25" text-anchor="end" font-size="11" font-weight="600" fill="#4f46e5">Subtipo</text>
+      <rect x="10" y="44.5" width="46" height="17" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.9"/>
+      <text x="33.0" y="56.5" text-anchor="middle" font-size="10.5" font-weight="700" class="mono" fill="#b45309">PK,FK</text>
+      <text x="64" y="57" font-size="12" font-weight="600" fill="#0f172a">id_aprendiz</text>
+      <text x="265" y="57" text-anchor="end" font-size="11" class="mono" fill="#64748b">INTEGER</text>
+      <line x1="10" y1="66" x2="265" y2="66" stroke="#e2e8f0" stroke-width="0.9"/>
+      <text x="12" y="83" font-size="12" font-weight="400" fill="#0f172a">telefono</text>
+      <text x="265" y="83" text-anchor="end" font-size="11" class="mono" fill="#64748b">TEXT(30)</text>
+      <line x1="10" y1="92" x2="265" y2="92" stroke="#e2e8f0" stroke-width="0.9"/>
+      <text x="12" y="109" font-size="12" font-weight="400" fill="#0f172a">email</text>
+      <text x="265" y="109" text-anchor="end" font-size="11" class="mono" fill="#64748b">TEXT(120)</text>
+      <line x1="10" y1="118" x2="265" y2="118" stroke="#e2e8f0" stroke-width="0.9"/>
+      <text x="12" y="135" font-size="12" font-weight="400" fill="#0f172a">direccion</text>
+      <text x="265" y="135" text-anchor="end" font-size="11" class="mono" fill="#64748b">TEXT(200)</text>
+    </g>
+    <g transform="translate(45, 342)">
+      <rect x="0" y="0" width="275" height="232" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" filter="url(#shadow)"/>
+      <path d="M 0 10 Q 0 0 10 0 L 265 0 Q 275 0 275 10 L 275 40 L 0 40 Z" fill="#f0fdfa"/>
+      <path d="M 0 10 Q 0 0 10 0 L 265 0 Q 275 0 275 10 L 275 5 L 0 5 Z" fill="#0d9488"/>
+      <line x1="0" y1="40" x2="275" y2="40" stroke="#cbd5e1" stroke-width="1.1"/>
+      <text x="12" y="26" font-size="13.5" font-weight="700" fill="#0f172a" letter-spacing="0.4">CURSO</text>
+      <text x="263" y="25" text-anchor="end" font-size="11" font-weight="600" fill="#0d9488">Entidad</text>
+      <rect x="10" y="44.5" width="28" height="17" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.9"/>
+      <text x="24.0" y="56.5" text-anchor="middle" font-size="10.5" font-weight="700" class="mono" fill="#b45309">PK</text>
+      <text x="46" y="57" font-size="12" font-weight="600" fill="#0f172a">id_curso</text>
+      <text x="265" y="57" text-anchor="end" font-size="11" class="mono" fill="#64748b">INTEGER</text>
+      <line x1="10" y1="66" x2="265" y2="66" stroke="#e2e8f0" stroke-width="0.9"/>
+      <rect x="10" y="70.5" width="28" height="17" rx="4" fill="#d1fae5" stroke="#34d399" stroke-width="0.9"/>
+      <text x="24.0" y="82.5" text-anchor="middle" font-size="10.5" font-weight="700" class="mono" fill="#047857">UK</text>
+      <text x="46" y="83" font-size="12" font-weight="400" fill="#0f172a">codigo</text>
+      <text x="265" y="83" text-anchor="end" font-size="11" class="mono" fill="#64748b">TEXT(20)</text>
+      <line x1="10" y1="92" x2="265" y2="92" stroke="#e2e8f0" stroke-width="0.9"/>
+      <text x="12" y="109" font-size="12" font-weight="400" fill="#0f172a">nombre</text>
+      <text x="265" y="109" text-anchor="end" font-size="11" class="mono" fill="#64748b">TEXT(150)</text>
+      <line x1="10" y1="118" x2="265" y2="118" stroke="#e2e8f0" stroke-width="0.9"/>
+      <text x="12" y="135" font-size="12" font-weight="400" fill="#0f172a">descripcion</text>
+      <text x="265" y="135" text-anchor="end" font-size="11" class="mono" fill="#64748b">TEXT(500)</text>
+      <line x1="10" y1="144" x2="265" y2="144" stroke="#e2e8f0" stroke-width="0.9"/>
+      <text x="12" y="161" font-size="12" font-weight="400" fill="#0f172a">duracion_horas</text>
+      <text x="265" y="161" text-anchor="end" font-size="11" class="mono" fill="#64748b">INTEGER</text>
+      <line x1="10" y1="170" x2="265" y2="170" stroke="#e2e8f0" stroke-width="0.9"/>
+      <rect x="10" y="174.5" width="28" height="17" rx="4" fill="#dbeafe" stroke="#60a5fa" stroke-width="0.9"/>
+      <text x="24.0" y="186.5" text-anchor="middle" font-size="10.5" font-weight="700" class="mono" fill="#1d4ed8">FK</text>
+      <text x="46" y="187" font-size="12" font-weight="400" fill="#0f172a">id_modalidad</text>
+      <text x="265" y="187" text-anchor="end" font-size="11" class="mono" fill="#64748b">INTEGER</text>
+      <line x1="10" y1="196" x2="265" y2="196" stroke="#e2e8f0" stroke-width="0.9"/>
+      <rect x="10" y="200.5" width="28" height="17" rx="4" fill="#dbeafe" stroke="#60a5fa" stroke-width="0.9"/>
+      <text x="24.0" y="212.5" text-anchor="middle" font-size="10.5" font-weight="700" class="mono" fill="#1d4ed8">FK</text>
+      <text x="46" y="213" font-size="12" font-weight="400" fill="#0f172a">id_profesor?</text>
+      <text x="265" y="213" text-anchor="end" font-size="11" class="mono" fill="#64748b">INTEGER</text>
+    </g>
+    <g transform="translate(45, 666)">
+      <rect x="0" y="0" width="275" height="128" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" filter="url(#shadow)"/>
+      <path d="M 0 10 Q 0 0 10 0 L 265 0 Q 275 0 275 10 L 275 40 L 0 40 Z" fill="#f0fdfa"/>
+      <path d="M 0 10 Q 0 0 10 0 L 265 0 Q 275 0 275 10 L 275 5 L 0 5 Z" fill="#0d9488"/>
+      <line x1="0" y1="40" x2="275" y2="40" stroke="#cbd5e1" stroke-width="1.1"/>
+      <text x="12" y="26" font-size="13.5" font-weight="700" fill="#0f172a" letter-spacing="0.4">MODALIDAD</text>
+      <text x="263" y="25" text-anchor="end" font-size="11" font-weight="600" fill="#0d9488">Catálogo</text>
+      <rect x="10" y="44.5" width="28" height="17" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.9"/>
+      <text x="24.0" y="56.5" text-anchor="middle" font-size="10.5" font-weight="700" class="mono" fill="#b45309">PK</text>
+      <text x="46" y="57" font-size="12" font-weight="600" fill="#0f172a">id_modalidad</text>
+      <text x="265" y="57" text-anchor="end" font-size="11" class="mono" fill="#64748b">INTEGER</text>
+      <line x1="10" y1="66" x2="265" y2="66" stroke="#e2e8f0" stroke-width="0.9"/>
+      <rect x="10" y="70.5" width="28" height="17" rx="4" fill="#d1fae5" stroke="#34d399" stroke-width="0.9"/>
+      <text x="24.0" y="82.5" text-anchor="middle" font-size="10.5" font-weight="700" class="mono" fill="#047857">UK</text>
+      <text x="46" y="83" font-size="12" font-weight="400" fill="#0f172a">nombre</text>
+      <text x="265" y="83" text-anchor="end" font-size="11" class="mono" fill="#64748b">TEXT(20)</text>
+      <line x1="10" y1="92" x2="265" y2="92" stroke="#e2e8f0" stroke-width="0.9"/>
+      <text x="12" y="109" font-size="12" font-weight="400" fill="#0f172a">reglas</text>
+      <text x="265" y="109" text-anchor="end" font-size="11" class="mono" fill="#64748b">TEXT(250)</text>
+    </g>
+    <g transform="translate(472, 362)">
+      <rect x="0" y="0" width="275" height="180" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" filter="url(#shadow)"/>
+      <path d="M 0 10 Q 0 0 10 0 L 265 0 Q 275 0 275 10 L 275 40 L 0 40 Z" fill="#fffbeb"/>
+      <path d="M 0 10 Q 0 0 10 0 L 265 0 Q 275 0 275 10 L 275 5 L 0 5 Z" fill="#d97706"/>
+      <line x1="0" y1="40" x2="275" y2="40" stroke="#cbd5e1" stroke-width="1.1"/>
+      <text x="12" y="26" font-size="13.5" font-weight="700" fill="#0f172a" letter-spacing="0.4">INSCRIPCION</text>
+      <text x="263" y="25" text-anchor="end" font-size="11" font-weight="600" fill="#d97706">Asociativa N:M</text>
+      <rect x="10" y="44.5" width="28" height="17" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.9"/>
+      <text x="24.0" y="56.5" text-anchor="middle" font-size="10.5" font-weight="700" class="mono" fill="#b45309">PK</text>
+      <text x="46" y="57" font-size="12" font-weight="600" fill="#0f172a">id_inscripcion</text>
+      <text x="265" y="57" text-anchor="end" font-size="11" class="mono" fill="#64748b">INTEGER</text>
+      <line x1="10" y1="66" x2="265" y2="66" stroke="#e2e8f0" stroke-width="0.9"/>
+      <rect x="10" y="70.5" width="28" height="17" rx="4" fill="#dbeafe" stroke="#60a5fa" stroke-width="0.9"/>
+      <text x="24.0" y="82.5" text-anchor="middle" font-size="10.5" font-weight="700" class="mono" fill="#1d4ed8">FK</text>
+      <text x="46" y="83" font-size="12" font-weight="400" fill="#0f172a">id_aprendiz</text>
+      <text x="265" y="83" text-anchor="end" font-size="11" class="mono" fill="#64748b">INTEGER</text>
+      <line x1="10" y1="92" x2="265" y2="92" stroke="#e2e8f0" stroke-width="0.9"/>
+      <rect x="10" y="96.5" width="28" height="17" rx="4" fill="#dbeafe" stroke="#60a5fa" stroke-width="0.9"/>
+      <text x="24.0" y="108.5" text-anchor="middle" font-size="10.5" font-weight="700" class="mono" fill="#1d4ed8">FK</text>
+      <text x="46" y="109" font-size="12" font-weight="400" fill="#0f172a">id_curso</text>
+      <text x="265" y="109" text-anchor="end" font-size="11" class="mono" fill="#64748b">INTEGER</text>
+      <line x1="10" y1="118" x2="265" y2="118" stroke="#e2e8f0" stroke-width="0.9"/>
+      <text x="12" y="135" font-size="12" font-weight="400" fill="#0f172a">fecha</text>
+      <text x="265" y="135" text-anchor="end" font-size="11" class="mono" fill="#64748b">DATE</text>
+      <line x1="10" y1="144" x2="265" y2="144" stroke="#e2e8f0" stroke-width="0.9"/>
+      <text x="12" y="161" font-size="12" font-weight="400" fill="#0f172a">estado</text>
+      <text x="265" y="161" text-anchor="end" font-size="11" class="mono" fill="#64748b">TEXT(12)</text>
+    </g>
+    <g transform="translate(900, 401)">
+      <rect x="0" y="0" width="275" height="102" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" filter="url(#shadow)"/>
+      <path d="M 0 10 Q 0 0 10 0 L 265 0 Q 275 0 275 10 L 275 40 L 0 40 Z" fill="#fffbeb"/>
+      <path d="M 0 10 Q 0 0 10 0 L 265 0 Q 275 0 275 10 L 275 5 L 0 5 Z" fill="#d97706"/>
+      <line x1="0" y1="40" x2="275" y2="40" stroke="#cbd5e1" stroke-width="1.1"/>
+      <text x="12" y="26" font-size="13.5" font-weight="700" fill="#0f172a" letter-spacing="0.4">CALIFICACION</text>
+      <text x="263" y="25" text-anchor="end" font-size="11" font-weight="600" fill="#d97706">Entidad</text>
+      <rect x="10" y="44.5" width="28" height="17" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.9"/>
+      <text x="24.0" y="56.5" text-anchor="middle" font-size="10.5" font-weight="700" class="mono" fill="#b45309">PK</text>
+      <text x="46" y="57" font-size="12" font-weight="600" fill="#0f172a">id_calificacion</text>
+      <text x="265" y="57" text-anchor="end" font-size="11" class="mono" fill="#64748b">INTEGER</text>
+      <line x1="10" y1="66" x2="265" y2="66" stroke="#e2e8f0" stroke-width="0.9"/>
+      <rect x="10" y="70.5" width="46" height="17" rx="4" fill="#dbeafe" stroke="#60a5fa" stroke-width="0.9"/>
+      <text x="33.0" y="82.5" text-anchor="middle" font-size="10.5" font-weight="700" class="mono" fill="#1d4ed8">FK,UK</text>
+      <text x="64" y="83" font-size="12" font-weight="400" fill="#0f172a">id_inscripcion</text>
+      <text x="265" y="83" text-anchor="end" font-size="11" class="mono" fill="#64748b">INTEGER</text>
+    </g>
+    <g transform="translate(900, 610)">
+      <rect x="0" y="0" width="275" height="154" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" filter="url(#shadow)"/>
+      <path d="M 0 10 Q 0 0 10 0 L 265 0 Q 275 0 275 10 L 275 40 L 0 40 Z" fill="#fffbeb"/>
+      <path d="M 0 10 Q 0 0 10 0 L 265 0 Q 275 0 275 10 L 275 5 L 0 5 Z" fill="#d97706"/>
+      <line x1="0" y1="40" x2="275" y2="40" stroke="#cbd5e1" stroke-width="1.1"/>
+      <text x="12" y="26" font-size="13.5" font-weight="700" fill="#0f172a" letter-spacing="0.4">NOTA</text>
+      <text x="263" y="25" text-anchor="end" font-size="11" font-weight="600" fill="#d97706">1FN</text>
+      <rect x="10" y="44.5" width="28" height="17" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.9"/>
+      <text x="24.0" y="56.5" text-anchor="middle" font-size="10.5" font-weight="700" class="mono" fill="#b45309">PK</text>
+      <text x="46" y="57" font-size="12" font-weight="600" fill="#0f172a">id_nota</text>
+      <text x="265" y="57" text-anchor="end" font-size="11" class="mono" fill="#64748b">INTEGER</text>
+      <line x1="10" y1="66" x2="265" y2="66" stroke="#e2e8f0" stroke-width="0.9"/>
+      <rect x="10" y="70.5" width="28" height="17" rx="4" fill="#dbeafe" stroke="#60a5fa" stroke-width="0.9"/>
+      <text x="24.0" y="82.5" text-anchor="middle" font-size="10.5" font-weight="700" class="mono" fill="#1d4ed8">FK</text>
+      <text x="46" y="83" font-size="12" font-weight="400" fill="#0f172a">id_calificacion</text>
+      <text x="265" y="83" text-anchor="end" font-size="11" class="mono" fill="#64748b">INTEGER</text>
+      <line x1="10" y1="92" x2="265" y2="92" stroke="#e2e8f0" stroke-width="0.9"/>
+      <text x="12" y="109" font-size="12" font-weight="400" fill="#0f172a">numero</text>
+      <text x="265" y="109" text-anchor="end" font-size="11" class="mono" fill="#64748b">INTEGER</text>
+      <line x1="10" y1="118" x2="265" y2="118" stroke="#e2e8f0" stroke-width="0.9"/>
+      <text x="12" y="135" font-size="12" font-weight="400" fill="#0f172a">valor</text>
+      <text x="265" y="135" text-anchor="end" font-size="11" class="mono" fill="#64748b">REAL</text>
+    </g>
+  </g>
+
+  <!-- Pie / Leyenda -->
+  <rect x="0" y="839" width="1220" height="66" fill="#ffffff"/>
+  <line x1="0" y1="839" x2="1220" y2="839" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="45" y="851" width="26" height="17" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.9"/>
+  <text x="58" y="863" text-anchor="middle" font-size="10.5" font-weight="700" class="mono" fill="#b45309">PK</text>
+  <text x="77" y="863" font-size="11.5" fill="#334155">Clave Primaria</text>
+  <rect x="172" y="851" width="26" height="17" rx="4" fill="#dbeafe" stroke="#60a5fa" stroke-width="0.9"/>
+  <text x="185" y="863" text-anchor="middle" font-size="10.5" font-weight="700" class="mono" fill="#1d4ed8">FK</text>
+  <text x="204" y="863" font-size="11.5" fill="#334155">Clave Foránea</text>
+  <rect x="298" y="851" width="26" height="17" rx="4" fill="#d1fae5" stroke="#34d399" stroke-width="0.9"/>
+  <text x="311" y="863" text-anchor="middle" font-size="10.5" font-weight="700" class="mono" fill="#047857">UK</text>
+  <text x="330" y="863" font-size="11.5" fill="#334155">Única</text>
+  <text x="382" y="863" font-size="11.5" fill="#334155"><tspan class="mono" font-weight="700">?</tspan> Permite NULL</text>
+  <line x1="490" y1="850" x2="490" y2="869" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="506" y1="859" x2="532" y2="859" stroke="#475569" stroke-width="1.8"/>
+  <line x1="523" y1="853" x2="523" y2="865" stroke="#475569" stroke-width="1.8"/>
+  <line x1="528" y1="853" x2="528" y2="865" stroke="#475569" stroke-width="1.8"/>
+  <text x="539" y="863" font-size="11.5" fill="#334155">Uno (1)</text>
+  <line x1="600" y1="859" x2="628" y2="859" stroke="#475569" stroke-width="1.8"/>
+  <circle cx="614" cy="859" r="3.8" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+  <line x1="623" y1="853" x2="623" y2="865" stroke="#475569" stroke-width="1.8"/>
+  <text x="635" y="863" font-size="11.5" fill="#334155">Cero o uno (0..1)</text>
+  <line x1="748" y1="859" x2="780" y2="859" stroke="#475569" stroke-width="1.8"/>
+  <circle cx="760" cy="859" r="3.8" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+  <line x1="768" y1="859" x2="779" y2="853" stroke="#475569" stroke-width="1.8"/>
+  <line x1="768" y1="859" x2="779" y2="865" stroke="#475569" stroke-width="1.8"/>
+  <text x="787" y="863" font-size="11.5" fill="#334155">Cero o muchos (0..N)</text>
+  <line x1="926" y1="859" x2="958" y2="859" stroke="#475569" stroke-width="1.8"/>
+  <line x1="941" y1="853" x2="941" y2="865" stroke="#475569" stroke-width="1.8"/>
+  <line x1="946" y1="859" x2="957" y2="853" stroke="#475569" stroke-width="1.8"/>
+  <line x1="946" y1="859" x2="957" y2="865" stroke="#475569" stroke-width="1.8"/>
+  <text x="965" y="863" font-size="11.5" fill="#334155">Uno o muchos (1..N)</text>
+  <text x="45" y="889" font-size="11.5" fill="#64748b">Restricciones clave:  <tspan class="mono" fill="#334155">UNIQUE(id_aprendiz, id_curso)</tspan> en inscripcion  ·  <tspan class="mono" fill="#334155">UNIQUE(id_calificacion, numero)</tspan> en nota  ·  <tspan class="mono" fill="#334155">valor ∈ [0.0, 5.0]</tspan> (mín. 3 notas)  ·  <tspan class="mono" fill="#334155">edad ∈ [0, 120]</tspan>  ·  <tspan class="mono" fill="#334155">duracion_horas &gt; 0</tspan></text>
+</svg>
