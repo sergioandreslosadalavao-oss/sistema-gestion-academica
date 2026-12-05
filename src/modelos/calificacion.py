@@ -7,7 +7,8 @@ class Calificacion:
     NOTA_APROBACION = 3.0
     CANTIDAD_MINIMA_NOTAS = 3
 
-    def __init__(self, inscripcion, notas=None):
+    def __init__(self, inscripcion, notas=None, id=None):
+        self.set_id(id)
         if not isinstance(inscripcion, Inscripcion):
             raise TypeError("Las calificaciones deben asociarse a una inscripción.")
         self.__inscripcion = inscripcion
@@ -15,6 +16,14 @@ class Calificacion:
         if notas is not None:
             for nota in notas:
                 self.agregar_nota(nota)
+
+    def get_id(self):
+        return self.__id
+
+    def set_id(self, id):
+        if id is not None and (not isinstance(id, int) or isinstance(id, bool) or id <= 0):
+            raise ValueError("El identificador debe ser un entero positivo o None.")
+        self.__id = id
 
     def get_inscripcion(self):
         return self.__inscripcion

@@ -25,3 +25,17 @@ class FormacionComplementaria(Modalidad):
 
     def obtener_reglas(self):
         return "Formación complementaria: duración corta y enfocada en una habilidad."
+
+
+class ModalidadCatalogo(Modalidad):
+    """Modalidad hidratada desde el catálogo persistido."""
+
+    def __init__(self, nombre, reglas):
+        self.__nombre = nombre
+        self.__reglas = reglas
+
+    def obtener_nombre(self):
+        return self.__nombre
+
+    def obtener_reglas(self):
+        return self.__reglas

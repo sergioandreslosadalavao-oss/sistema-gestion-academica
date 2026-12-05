@@ -46,6 +46,7 @@ class GestorCursos(IGestionable, IBuscablePorCodigo):
         if not cursos:
             raise ValueError("No existe un curso con ese código.")
         cursos[0].asignar_profesor(profesor)
+        self.__repositorio.guardar(cursos[0])
 
     def listar_por_profesor(self, codigo_profesor):
         return [
