@@ -2,8 +2,8 @@ from .persona import Persona
 
 
 class Aprendiz(Persona):
-    def __init__(self, nombre, documento, edad, contacto):
-        super().__init__(nombre, documento, edad)
+    def __init__(self, nombre, documento, edad, contacto, id=None):
+        super().__init__(nombre, documento, edad, id)
         self.set_contacto(contacto)
 
     def __validar_texto(self, valor, campo):
