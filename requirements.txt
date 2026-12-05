@@ -1,2 +1,5 @@
 Django==6.1.4
 djangorestframework==3.18.3
+psycopg[binary]>=3.2
+python-dotenv>=1.0
+drf-spectacular>=0.28

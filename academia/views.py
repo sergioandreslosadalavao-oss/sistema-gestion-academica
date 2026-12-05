@@ -48,7 +48,7 @@ class BaseAPIView(APIView):
 
 class HealthView(BaseAPIView):
     def get(self, request):
-        return Response({"status": "ok", "persistencia": "Django ORM / SQLite"})
+        return Response({"status": "ok", "persistencia": "Django ORM / PostgreSQL"})
 
 
 class ProfesoresView(BaseAPIView):
