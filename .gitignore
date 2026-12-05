@@ -12,10 +12,6 @@ gestion-interna/
 interno/
 github/
 
-# Base de datos local (el esquema versionado está en academia/migrations)
-datos/*.db
-datos/*.sqlite3
-
 # Sistema operativo
 .DS_Store
 Thumbs.db

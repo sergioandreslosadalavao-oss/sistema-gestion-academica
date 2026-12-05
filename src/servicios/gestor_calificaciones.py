@@ -18,14 +18,8 @@ class GestorCalificaciones(IGestionable):
         return self.__repositorio.listar()
 
     def buscar_por_inscripcion(self, inscripcion):
-        documento = inscripcion.get_aprendiz().get_documento()
-        codigo = inscripcion.get_curso().get_codigo()
         for calificacion in self.listar():
-            candidata = calificacion.get_inscripcion()
-            if (
-                candidata.get_aprendiz().get_documento() == documento
-                and candidata.get_curso().get_codigo() == codigo
-            ):
+            if calificacion.get_inscripcion() is inscripcion:
                 return calificacion
         return None
 
@@ -34,8 +28,4 @@ class GestorCalificaciones(IGestionable):
         if calificacion is None:
             raise ValueError("No hay calificaciones registradas para esa inscripción.")
         calificacion.modificar_nota(indice, nueva_nota)
-        self.__repositorio.guardar(calificacion)
         return calificacion
-
-    def eliminar(self, calificacion):
-        self.__repositorio.eliminar(calificacion)

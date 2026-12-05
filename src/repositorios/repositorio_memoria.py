@@ -6,21 +6,7 @@ class RepositorioMemoria(IRepositorio):
         self.__elementos = []
 
     def guardar(self, entidad):
-        if any(elemento is entidad for elemento in self.__elementos):
-            return
         self.__elementos.append(entidad)
-
-    def eliminar(self, entidad_o_id):
-        if isinstance(entidad_o_id, int):
-            self.__elementos = [
-                elemento for elemento in self.__elementos
-                if elemento.get_id() != entidad_o_id
-            ]
-        else:
-            self.__elementos = [
-                elemento for elemento in self.__elementos
-                if elemento is not entidad_o_id
-            ]
 
     def listar(self):
         return list(self.__elementos)
