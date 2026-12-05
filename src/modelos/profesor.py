@@ -2,8 +2,8 @@ from .persona import Persona
 
 
 class Profesor(Persona):
-    def __init__(self, nombre, documento, edad, profesion, codigo, especialidad):
-        super().__init__(nombre, documento, edad)
+    def __init__(self, nombre, documento, edad, profesion, codigo, especialidad, id=None):
+        super().__init__(nombre, documento, edad, id)
         self.set_profesion(profesion)
         self.set_codigo(codigo)
         self.set_especialidad(especialidad)
